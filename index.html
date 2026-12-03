@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatCoelhoBlox</title>
+<style>
+body {
+  background: linear-gradient(135deg,#5426a8,#172b70);
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+main {
+  max-width: 500px;
+  margin: auto;
+  background: #ffffff20;
+  padding: 20px;
+  border-radius: 20px;
+}
+input, button {
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  margin: 5px;
+}
+input { width: 65%; }
+button { background: #ffca55; }
+#resposta {
+  background: #ffffff20;
+  padding: 12px;
+  border-radius: 12px;
+  min-height: 50px;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>🐰 ChatCoelhoBlox</h1>
+<p>Sua IA de tudo! 😎</p>
+<div id="resposta">Oi! Eu sou o ChatCoelhoBlox!</div>
+<input id="mensagem" placeholder="Digite sua mensagem...">
+<button onclick="enviar()">Enviar</button>
+</main>
+<script>
+function enviar() {
+  const campo = document.getElementById("mensagem");
+  const resposta = document.getElementById("resposta");
+  if (!campo.value.trim()) return;
+  resposta.innerText = "🐰 Você disse: " + campo.value;
+  campo.value = "";
+}
+</script>
+</body>
+</html>
