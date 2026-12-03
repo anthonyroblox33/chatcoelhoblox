@@ -44,13 +44,36 @@ button { background: #ffca55; }
 <button onclick="enviar()">Enviar</button>
 </main>
 <script>
-function enviar() {
+
+async function enviar() {
   const campo = document.getElementById("mensagem");
   const resposta = document.getElementById("resposta");
-  if (!campo.value.trim()) return;
-  resposta.innerText = "🐰 Você disse: " + campo.value;
+  const mensagem = campo.value.trim();
+
+  if (!mensagem) return;
+
+  resposta.innerText = "🐰 ChatCoelhoBlox está pensando...";
   campo.value = "";
+
+  try {
+    const resultado = await fetch(
+      "https://chatcoelhoblox-api.anthonyroblox33.workers.dev/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ mensagem })
+      }
+    );
+
+    const dados = await resultado.json();
+    resposta.innerText = "🐰 " + (dados.resposta || dados.erro || "Não consegui responder.");
+  } catch (erro) {
+    resposta.innerText = "Ops! Não consegui conectar ao servidor. 🐰";
+  }
 }
+
 </script>
 </body>
 </html>
